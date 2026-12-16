@@ -42,4 +42,6 @@ SafeMySql
 SafeMySQL
 SafeMySqlDatabaseStrategy
 schemas
-txtFrankenPHP
+txt
+FrankenPHP
+runtimes
