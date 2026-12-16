@@ -33,9 +33,11 @@
         "phpnomad/db": "^2.2.4",
         "phpnomad/loader": "^1.0 || ^2.0",
         "phpnomad/logger": "^1.0",
-        "ext-pdo": "*"
+        "ext-pdo": "*",
+        "phpnomad/di": "^2.1"
     },
     "require-dev": {
-        "phpnomad/tests": "^0.1.0 || ^0.3.0"
+        "phpnomad/tests": "^0.1.0 || ^0.3.0",
+        "phpnomad/di-container": "^1.1"
     }
 }

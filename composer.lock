@@ -4,8 +4,52 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba44867cbba78f14aa0617747da4388d",
+    "content-hash": "c75a7f29855fbb7053115a63bd39f2a2",
     "packages": [
+        {
+            "name": "phpnomad/auth",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpnomad/auth.git",
+                "reference": "3fad2b114217e343ce49ee4547d24beba2d7b47f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpnomad/auth/zipball/3fad2b114217e343ce49ee4547d24beba2d7b47f",
+                "reference": "3fad2b114217e343ce49ee4547d24beba2d7b47f",
+                "shasum": ""
+            },
+            "require": {
+                "phpnomad/enum-polyfill": "^1.0",
+                "phpnomad/event": "^1.0"
+            },
+            "require-dev": {
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PHPNomad\\Auth\\": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alex Standiford",
+                    "email": "alex@standiford.us"
+                }
+            ],
+            "homepage": "https://github.com/phpnomad/core",
+            "support": {
+                "issues": "https://github.com/phpnomad/auth/issues",
+                "source": "https://github.com/phpnomad/auth/tree/1.0.2"
+            },
+            "time": "2026-06-12T10:56:17+00:00"
+        },
         {
             "name": "phpnomad/cache",
             "version": "1.0.3",
@@ -141,23 +185,20 @@
         },
         {
             "name": "phpnomad/di",
-            "version": "1.0.0",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpnomad/di.git",
-                "reference": "e1719564d580062ae5369b364ab1c8fd3acb2e53"
+                "reference": "d4733ca84c201aa68da23cccc87c348193075103"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/di/zipball/e1719564d580062ae5369b364ab1c8fd3acb2e53",
-                "reference": "e1719564d580062ae5369b364ab1c8fd3acb2e53",
+                "url": "https://api.github.com/repos/phpnomad/di/zipball/d4733ca84c201aa68da23cccc87c348193075103",
+                "reference": "d4733ca84c201aa68da23cccc87c348193075103",
                 "shasum": ""
             },
-            "require": {
-                "phpnomad/utils": "^1.0"
-            },
             "require-dev": {
-                "phpnomad/tests": "^0.1.0"
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
             },
             "type": "library",
             "autoload": {
@@ -178,9 +219,9 @@
             "homepage": "https://github.com/phpnomad/core",
             "support": {
                 "issues": "https://github.com/phpnomad/di/issues",
-                "source": "https://github.com/phpnomad/di/tree/1.0.0"
+                "source": "https://github.com/phpnomad/di/tree/2.1.0"
             },
-            "time": "2024-12-18T17:09:23+00:00"
+            "time": "2026-12-16T01:44:05+00:00"
         },
         {
             "name": "phpnomad/enum-polyfill",
@@ -227,20 +268,20 @@
         },
         {
             "name": "phpnomad/event",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpnomad/event.git",
-                "reference": "c2f8f4c19bfd017086dbffb0510e20b06d7fa533"
+                "reference": "b418d8fc90af18b7cb37e118795f9dd92ffeb538"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/event/zipball/c2f8f4c19bfd017086dbffb0510e20b06d7fa533",
-                "reference": "c2f8f4c19bfd017086dbffb0510e20b06d7fa533",
+                "url": "https://api.github.com/repos/phpnomad/event/zipball/b418d8fc90af18b7cb37e118795f9dd92ffeb538",
+                "reference": "b418d8fc90af18b7cb37e118795f9dd92ffeb538",
                 "shasum": ""
             },
             "require-dev": {
-                "phpnomad/tests": "^0.1.0"
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
             },
             "type": "library",
             "autoload": {
@@ -261,28 +302,28 @@
             "homepage": "https://github.com/phpnomad/core",
             "support": {
                 "issues": "https://github.com/phpnomad/event/issues",
-                "source": "https://github.com/phpnomad/event/tree/1.0.0"
+                "source": "https://github.com/phpnomad/event/tree/1.0.1"
             },
-            "time": "2024-12-18T17:10:47+00:00"
+            "time": "2026-06-12T10:56:48+00:00"
         },
         {
             "name": "phpnomad/facade",
-            "version": "1.0.0",
+            "version": "1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpnomad/facade.git",
-                "reference": "225c9a743d7f57410a78d8923a086bda1b6aa2fa"
+                "reference": "daaff7c533320554839b5c867ca5b15988bdbbf1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/facade/zipball/225c9a743d7f57410a78d8923a086bda1b6aa2fa",
-                "reference": "225c9a743d7f57410a78d8923a086bda1b6aa2fa",
+                "url": "https://api.github.com/repos/phpnomad/facade/zipball/daaff7c533320554839b5c867ca5b15988bdbbf1",
+                "reference": "daaff7c533320554839b5c867ca5b15988bdbbf1",
                 "shasum": ""
             },
             "require-dev": {
-                "phpnomad/di": "^1.0",
+                "phpnomad/di": "^2.0",
                 "phpnomad/logger": "^1.0",
-                "phpnomad/tests": "^0.1.0"
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
             },
             "type": "library",
             "autoload": {
@@ -303,33 +344,118 @@
             "homepage": "https://github.com/phpnomad/core",
             "support": {
                 "issues": "https://github.com/phpnomad/facade/issues",
-                "source": "https://github.com/phpnomad/facade/tree/1.0.0"
+                "source": "https://github.com/phpnomad/facade/tree/1.1.1"
             },
-            "time": "2024-12-18T17:11:21+00:00"
+            "time": "2026-06-12T10:56:52+00:00"
         },
         {
-            "name": "phpnomad/loader",
-            "version": "1.0.0",
+            "name": "phpnomad/graphql",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phpnomad/loader.git",
-                "reference": "34daf60b0b086588fb3adf84dbd224c7d787682d"
+                "url": "https://github.com/phpnomad/graphql.git",
+                "reference": "4f7e5fa15b8460e59d5e58189473a9308d142950"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/loader/zipball/34daf60b0b086588fb3adf84dbd224c7d787682d",
-                "reference": "34daf60b0b086588fb3adf84dbd224c7d787682d",
+                "url": "https://api.github.com/repos/phpnomad/graphql/zipball/4f7e5fa15b8460e59d5e58189473a9308d142950",
+                "reference": "4f7e5fa15b8460e59d5e58189473a9308d142950",
                 "shasum": ""
             },
             "require": {
-                "phpnomad/di": "^1.0",
+                "php": ">=8.2",
+                "phpnomad/http": "^1.1"
+            },
+            "require-dev": {
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PHPNomad\\GraphQL\\": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Abstract GraphQL interfaces for the PHPNomad ecosystem",
+            "homepage": "https://github.com/phpnomad/core",
+            "support": {
+                "issues": "https://github.com/phpnomad/graphql/issues",
+                "source": "https://github.com/phpnomad/graphql/tree/1.0.1"
+            },
+            "time": "2026-06-12T10:57:05+00:00"
+        },
+        {
+            "name": "phpnomad/http",
+            "version": "1.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpnomad/http.git",
+                "reference": "ce5c8b0795b1c7452de0759d12f836a5ffc21684"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpnomad/http/zipball/ce5c8b0795b1c7452de0759d12f836a5ffc21684",
+                "reference": "ce5c8b0795b1c7452de0759d12f836a5ffc21684",
+                "shasum": ""
+            },
+            "require": {
+                "phpnomad/auth": "^1.0",
+                "phpnomad/enum-polyfill": "^1.0"
+            },
+            "require-dev": {
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PHPNomad\\Http\\": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alex Standiford",
+                    "email": "alex@standiford.us"
+                }
+            ],
+            "description": "Foundational components for working with HTTP request/responses.",
+            "homepage": "https://github.com/phpnomad/core",
+            "support": {
+                "issues": "https://github.com/phpnomad/http/issues",
+                "source": "https://github.com/phpnomad/http/tree/1.1.1"
+            },
+            "time": "2026-06-12T10:57:08+00:00"
+        },
+        {
+            "name": "phpnomad/loader",
+            "version": "2.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpnomad/loader.git",
+                "reference": "defc682faed5390a737dace9057a1318771128d1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpnomad/loader/zipball/defc682faed5390a737dace9057a1318771128d1",
+                "reference": "defc682faed5390a737dace9057a1318771128d1",
+                "shasum": ""
+            },
+            "require": {
+                "phpnomad/di": "^2.0",
                 "phpnomad/facade": "^1.0",
+                "phpnomad/graphql": "^1.0",
                 "phpnomad/mutator": "^1.0",
                 "phpnomad/update": "^1.0",
                 "phpnomad/utils": "^1.0"
             },
             "require-dev": {
-                "phpnomad/tests": "^0.1.0"
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
             },
             "type": "library",
             "autoload": {
@@ -350,9 +476,9 @@
             "homepage": "https://github.com/phpnomad/core",
             "support": {
                 "issues": "https://github.com/phpnomad/loader/issues",
-                "source": "https://github.com/phpnomad/loader/tree/1.0.0"
+                "source": "https://github.com/phpnomad/loader/tree/2.0.1"
             },
-            "time": "2024-12-18T17:16:39+00:00"
+            "time": "2026-06-12T10:57:19+00:00"
         },
         {
             "name": "phpnomad/logger",
@@ -399,20 +525,20 @@
         },
         {
             "name": "phpnomad/mutator",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpnomad/mutator.git",
-                "reference": "04aea2dc50fa71a4e2e0c10efe7b38991d4c3d5f"
+                "reference": "bafce9fb76a7011b80d9c892bd6b64873d4c1db1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/mutator/zipball/04aea2dc50fa71a4e2e0c10efe7b38991d4c3d5f",
-                "reference": "04aea2dc50fa71a4e2e0c10efe7b38991d4c3d5f",
+                "url": "https://api.github.com/repos/phpnomad/mutator/zipball/bafce9fb76a7011b80d9c892bd6b64873d4c1db1",
+                "reference": "bafce9fb76a7011b80d9c892bd6b64873d4c1db1",
                 "shasum": ""
             },
             "require-dev": {
-                "phpnomad/tests": "^0.1.0"
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
             },
             "type": "library",
             "autoload": {
@@ -433,9 +559,9 @@
             "homepage": "https://github.com/phoenix/core",
             "support": {
                 "issues": "https://github.com/phpnomad/mutator/issues",
-                "source": "https://github.com/phpnomad/mutator/tree/1.0.0"
+                "source": "https://github.com/phpnomad/mutator/tree/1.0.1"
             },
-            "time": "2024-12-18T17:18:31+00:00"
+            "time": "2026-06-12T10:57:29+00:00"
         },
         {
             "name": "phpnomad/singleton",
@@ -479,23 +605,25 @@
         },
         {
             "name": "phpnomad/update",
-            "version": "1.0.0",
+            "version": "1.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpnomad/update.git",
-                "reference": "a64dfef8e6ed874dab36fa9c2613555bf5ae27b6"
+                "reference": "57820999aa9a1b82351413c2ac6919cb540178bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/update/zipball/a64dfef8e6ed874dab36fa9c2613555bf5ae27b6",
-                "reference": "a64dfef8e6ed874dab36fa9c2613555bf5ae27b6",
+                "url": "https://api.github.com/repos/phpnomad/update/zipball/57820999aa9a1b82351413c2ac6919cb540178bc",
+                "reference": "57820999aa9a1b82351413c2ac6919cb540178bc",
                 "shasum": ""
             },
             "require": {
-                "phpnomad/event": "^1.0"
+                "phpnomad/di": "^2.0 || ^1.0",
+                "phpnomad/event": "^1.0",
+                "phpnomad/utils": "^1.0"
             },
             "require-dev": {
-                "phpnomad/tests": "^0.1.0"
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
             },
             "type": "library",
             "autoload": {
@@ -516,9 +644,9 @@
             "homepage": "https://github.com/phpnomad/update",
             "support": {
                 "issues": "https://github.com/phpnomad/update/issues",
-                "source": "https://github.com/phpnomad/update/tree/1.0.0"
+                "source": "https://github.com/phpnomad/update/tree/1.0.3"
             },
-            "time": "2024-12-18T16:24:44+00:00"
+            "time": "2026-10-30T14:38:33+00:00"
         },
         {
             "name": "phpnomad/utils",
@@ -1569,6 +1697,50 @@
                 "source": "https://github.com/phar-io/version/tree/3.2.1"
             },
             "time": "2022-02-21T01:04:05+00:00"
+        },
+        {
+            "name": "phpnomad/di-container",
+            "version": "1.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpnomad/di-container.git",
+                "reference": "21cfae53aadaf036cf51fae1a9852b530b473d47"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpnomad/di-container/zipball/21cfae53aadaf036cf51fae1a9852b530b473d47",
+                "reference": "21cfae53aadaf036cf51fae1a9852b530b473d47",
+                "shasum": ""
+            },
+            "require": {
+                "phpnomad/di": "^2.1",
+                "phpnomad/utils": "^1.0"
+            },
+            "require-dev": {
+                "phpnomad/tests": "^0.1.0 || ^0.3.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PHPNomad\\Di\\Container\\": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Alex Standiford",
+                    "email": "alex@standiford.us"
+                }
+            ],
+            "description": "Lightweight dependency injection container for PHPNomad",
+            "support": {
+                "issues": "https://github.com/phpnomad/di-container/issues",
+                "source": "https://github.com/phpnomad/di-container/tree/1.2.0"
+            },
+            "time": "2026-12-16T01:45:20+00:00"
         },
         {
             "name": "phpnomad/tests",

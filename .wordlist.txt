@@ -43,3 +43,7 @@ SafeMySQL
 SafeMySqlDatabaseStrategy
 schemas
 txt
+FrankenPHP
+runtimes
+PDO
+config
