@@ -45,3 +45,5 @@ schemas
 txt
 FrankenPHP
 runtimes
+PDO
+config
