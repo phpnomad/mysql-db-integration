@@ -42,4 +42,4 @@ SafeMySql
 SafeMySQL
 SafeMySqlDatabaseStrategy
 schemas
-txt
+txtFrankenPHP

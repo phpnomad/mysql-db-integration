@@ -9,7 +9,7 @@ use PHPNomad\Database\Exceptions\QueryBuilderException;
 use PHPNomad\Database\Interfaces\ClauseBuilder;
 use PHPNomad\Database\Interfaces\QueryBuilder;
 use PHPNomad\Database\Interfaces\QueryStrategy;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\Events\Interfaces\EventStrategy;
 use PHPNomad\Loader\Bootstrapper;
 use PHPNomad\MySql\Integration\Connections\PdoConnection;
@@ -42,11 +42,11 @@ final class PredicateArgumentsDriverContractTest extends TestCase
         $this->pdo->exec("INSERT INTO nomad_bound_formatting VALUES (1,30,'first'), (50,70,'target'), (60,NULL,'null')");
         $this->container = new Container();
         $connection = PdoConnection::fromPdo($this->pdo);
-        $this->container->bindSingletonFromFactory(PdoConnection::class, static fn (): PdoConnection => $connection);
-        $this->container->bindSingleton(PdoDatabaseStrategy::class, DatabaseStrategy::class);
+        $this->container->bindFactory(PdoConnection::class, static fn (): PdoConnection => $connection);
+        $this->container->bind(PdoDatabaseStrategy::class, DatabaseStrategy::class);
         $host = new FormattingHostServices();
         foreach ([CachePolicy::class, CacheStrategy::class, EventStrategy::class] as $contract) {
-            $this->container->bindSingletonFromFactory($contract, static fn (): FormattingHostServices => $host);
+            $this->container->bindFactory($contract, static fn (): FormattingHostServices => $host);
         }
         (new Bootstrapper($this->container, new MySqlInitializer()))->load();
     }

@@ -7,7 +7,7 @@ use PHPNomad\Database\Exceptions\QueryBuilderException;
 use PHPNomad\Database\Factories\Column;
 use PHPNomad\Database\Interfaces\ClauseBuilder;
 use PHPNomad\Database\Interfaces\Table;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\MySql\Integration\Builders\MySqlClauseBuilder;
 use PHPNomad\MySql\Integration\Builders\QueryBuilder;
 use PHPNomad\MySql\Integration\Facades\Database;
@@ -30,7 +30,7 @@ class MySqlClauseBuilderTest extends TestCase
         parent::setUp();
 
         $container = new Container();
-        $container->bindSingletonFromFactory(DatabaseStrategy::class, fn () => new QuotingDatabaseStrategy());
+        $container->bindFactory(DatabaseStrategy::class, fn () => new QuotingDatabaseStrategy());
         Database::instance()->setContainer($container);
 
         $table = Mockery::mock(Table::class);

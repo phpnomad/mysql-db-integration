@@ -4,7 +4,7 @@ namespace PHPNomad\MySql\Integration\Tests\Unit\Fixtures;
 
 use PHPNomad\Database\Factories\Column;
 use PHPNomad\Database\Interfaces\Table;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\MySql\Integration\Facades\Database;
 use PHPNomad\MySql\Integration\Interfaces\DatabaseStrategy;
 use PHPNomad\MySql\Integration\Tests\TestCase;
@@ -28,7 +28,7 @@ abstract class BoundFormattingContractCase extends TestCase
         $this->globalDatabase = $this->createMock(DatabaseStrategy::class);
         $this->globalDatabase->expects(self::never())->method('query');
         $container = new Container();
-        $container->bindSingletonFromFactory(DatabaseStrategy::class, fn(): DatabaseStrategy => $this->globalDatabase);
+        $container->bindFactory(DatabaseStrategy::class, fn(): DatabaseStrategy => $this->globalDatabase);
         Database::instance()->setContainer($container);
     }
 

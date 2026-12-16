@@ -6,7 +6,7 @@ use Mockery;
 use PDO;
 use PHPNomad\Database\Factories\Column;
 use PHPNomad\Database\Interfaces\Table;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\MySql\Integration\Builders\MySqlClauseBuilder;
 use PHPNomad\MySql\Integration\Connections\PdoConnection;
 use PHPNomad\MySql\Integration\Facades\Database;
@@ -52,7 +52,7 @@ class MySqlClauseBuilderQueryTest extends TestCase
 
         $this->database = new PdoDatabaseStrategy(PdoConnection::fromPdo($pdo));
         $container = new Container();
-        $container->bindSingletonFromFactory(DatabaseStrategy::class, fn () => $this->database);
+        $container->bindFactory(DatabaseStrategy::class, fn () => $this->database);
         Database::instance()->setContainer($container);
 
         $table = Mockery::mock(Table::class);

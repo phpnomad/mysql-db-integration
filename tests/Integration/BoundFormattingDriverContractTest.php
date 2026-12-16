@@ -9,7 +9,7 @@ use PHPNomad\Cache\Interfaces\CacheStrategy;
 use PHPNomad\Database\Interfaces\ClauseBuilder;
 use PHPNomad\Database\Interfaces\QueryBuilder;
 use PHPNomad\Database\Interfaces\QueryStrategy;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\Events\Interfaces\EventStrategy;
 use PHPNomad\Loader\Bootstrapper;
 use PHPNomad\MySql\Integration\Connections\PdoConnection;
@@ -82,11 +82,11 @@ final class BoundFormattingDriverContractTest extends TestCase
     {
         $container = new Container();
         $connection = PdoConnection::fromPdo($pdo);
-        $container->bindSingletonFromFactory(PdoConnection::class, static fn(): PdoConnection => $connection);
-        $container->bindSingleton(PdoDatabaseStrategy::class, DatabaseStrategy::class);
+        $container->bindFactory(PdoConnection::class, static fn(): PdoConnection => $connection);
+        $container->bind(PdoDatabaseStrategy::class, DatabaseStrategy::class);
         $services = new FormattingHostServices();
         foreach ([CachePolicy::class, CacheStrategy::class, EventStrategy::class] as $contract) {
-            $container->bindSingletonFromFactory($contract, static fn(): FormattingHostServices => $services);
+            $container->bindFactory($contract, static fn(): FormattingHostServices => $services);
         }
         (new Bootstrapper($container, new MySqlInitializer()))->load();
         return $container;

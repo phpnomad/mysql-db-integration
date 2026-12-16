@@ -16,7 +16,7 @@ use PHPNomad\Database\Interfaces\Table;
 use PHPNomad\Database\Models\CoordinatedOperationResult;
 use PHPNomad\Database\Providers\DatabaseServiceProvider;
 use PHPNomad\Database\Services\OperationDatabaseHandlerBridge;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\Events\Interfaces\Event;
 use PHPNomad\Events\Interfaces\EventStrategy;
 use PHPNomad\Loader\Bootstrapper;
@@ -69,11 +69,11 @@ final class OperationDatabaseHandlerBridgeContractTest extends TestCase
         $this->container = new Container();
         $connection = PdoConnection::fromPdo($this->pdo);
         $logger = new RecordingLogger();
-        $this->container->bindSingletonFromFactory(PdoConnection::class, static fn (): PdoConnection => $connection);
-        $this->container->bindSingletonFromFactory(LoggerStrategy::class, static fn (): LoggerStrategy => $logger);
+        $this->container->bindFactory(PdoConnection::class, static fn (): PdoConnection => $connection);
+        $this->container->bindFactory(LoggerStrategy::class, static fn (): LoggerStrategy => $logger);
         foreach ([CachePolicy::class, CacheStrategy::class, EventStrategy::class] as $contract) {
             $host = $this->host;
-            $this->container->bindSingletonFromFactory($contract, static fn (): BridgeHostServices => $host);
+            $this->container->bindFactory($contract, static fn (): BridgeHostServices => $host);
         }
         (new Bootstrapper(
             $this->container,
@@ -91,7 +91,7 @@ final class OperationDatabaseHandlerBridgeContractTest extends TestCase
         $poison->expects(self::never())->method('parse');
         $poison->expects(self::never())->method('query');
         $poisonContainer = new Container();
-        $poisonContainer->bindSingletonFromFactory(DatabaseStrategy::class, static fn (): DatabaseStrategy => $poison);
+        $poisonContainer->bindFactory(DatabaseStrategy::class, static fn (): DatabaseStrategy => $poison);
         $this->facadeInstance = new ReflectionProperty(Database::class, 'instance');
         $this->facadeInstance->setAccessible(true);
         $this->previousFacade = $this->facadeInstance->getValue();

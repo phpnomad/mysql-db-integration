@@ -11,7 +11,7 @@ use PHPNomad\Database\Interfaces\ClauseBuilder;
 use PHPNomad\Database\Interfaces\QueryBuilder;
 use PHPNomad\Database\Interfaces\QueryStrategy;
 use PHPNomad\Datastore\Exceptions\DatastoreErrorException;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\Events\Interfaces\EventStrategy;
 use PHPNomad\Loader\Bootstrapper;
 use PHPNomad\MySql\Integration\Connections\PdoConnection;
@@ -161,11 +161,11 @@ final class PredicateValidationDriverContractTest extends TestCase
         $pdo->exec("INSERT INTO nomad_bound_formatting VALUES (7, 10, 'first'), (8, 10, 'sibling')");
         $container = new Container();
         $connection = PdoConnection::fromPdo($pdo);
-        $container->bindSingletonFromFactory(PdoConnection::class, static fn(): PdoConnection => $connection);
-        $container->bindSingleton(PdoDatabaseStrategy::class, DatabaseStrategy::class);
+        $container->bindFactory(PdoConnection::class, static fn(): PdoConnection => $connection);
+        $container->bind(PdoDatabaseStrategy::class, DatabaseStrategy::class);
         $services = new FormattingHostServices();
         foreach ([CachePolicy::class, CacheStrategy::class, EventStrategy::class] as $contract) {
-            $container->bindSingletonFromFactory($contract, static fn(): FormattingHostServices => $services);
+            $container->bindFactory($contract, static fn(): FormattingHostServices => $services);
         }
         (new Bootstrapper($container, new MySqlInitializer()))->load();
         $facade = new ReflectionProperty(Database::class, 'instance');

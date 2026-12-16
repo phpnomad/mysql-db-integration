@@ -8,7 +8,7 @@ use PHPNomad\Cache\Interfaces\CacheStrategy;
 use PHPNomad\Database\Interfaces\CoordinatedQueryStrategy as CoreCoordinatedQueryStrategy;
 use PHPNomad\Database\Interfaces\OperationDatabaseProviderFactory;
 use PHPNomad\Database\Interfaces\QueryStrategy as CoreQueryStrategy;
-use PHPNomad\Di\Container;
+use PHPNomad\Di\Container\Container;
 use PHPNomad\Events\Interfaces\EventStrategy;
 use PHPNomad\Loader\Bootstrapper;
 use PHPNomad\Logger\Interfaces\LoggerStrategy;
@@ -25,11 +25,11 @@ final class PdoCoordinationInitializerTest extends TestCase
     public function testProductionBindingsShareBothCoordinatorInstances(): void
     {
         $container = new Container();
-        $container->bindSingletonFromFactory(PdoConnection::class, static fn (): PdoConnection => new PdoConnection());
-        $container->bindSingletonFromFactory(LoggerStrategy::class, static fn () => Mockery::mock(LoggerStrategy::class));
-        $container->bindSingletonFromFactory(CachePolicy::class, static fn () => Mockery::mock(CachePolicy::class));
-        $container->bindSingletonFromFactory(CacheStrategy::class, static fn () => Mockery::mock(CacheStrategy::class));
-        $container->bindSingletonFromFactory(EventStrategy::class, static fn () => Mockery::mock(EventStrategy::class));
+        $container->bindFactory(PdoConnection::class, static fn (): PdoConnection => new PdoConnection());
+        $container->bindFactory(LoggerStrategy::class, static fn () => Mockery::mock(LoggerStrategy::class));
+        $container->bindFactory(CachePolicy::class, static fn () => Mockery::mock(CachePolicy::class));
+        $container->bindFactory(CacheStrategy::class, static fn () => Mockery::mock(CacheStrategy::class));
+        $container->bindFactory(EventStrategy::class, static fn () => Mockery::mock(EventStrategy::class));
 
         (new Bootstrapper(
             $container,

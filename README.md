@@ -63,6 +63,20 @@ $bootstrapper->load();
 
 Handlers in `phpnomad/db` will now resolve `QueryStrategy`, `QueryBuilder`, `ClauseBuilder`, and the table strategies from this package.
 
+## Long-running runtimes
+
+In a long-running runtime, such as FrankenPHP worker mode, one PHP process serves many requests and holds one `PdoConnection` for its whole life. A MySQL server closes idle connections after `wait_timeout`, so a connection that was fine for one request can be gone by the next.
+
+`PdoConnection` implements `PHPNomad\Di\Interfaces\CanReset` (from `phpnomad/di` 2.1). When the container resets its objects between requests, `reset()` does three things:
+
+- It runs `SELECT 1` on the open connection. A healthy connection stays open and no reconnect happens.
+- If the server dropped the connection, it opens a new one with the same config the connection was built with.
+- If a transaction is still open, it rolls the transaction back. Pass a `LoggerStrategy` as the second constructor argument to get a warning when that happens or when the connection is reopened.
+
+A `PdoConnection` made with `PdoConnection::fromPdo()` wraps a PDO that your application owns. It has no config to reopen with, so `reset()` drops a dead PDO and the next query fails with the driver's error.
+
+Nothing changes in runtimes that start each request in a fresh process, because they never call `reset()`.
+
 ## Documentation
 
 The `phpnomad/db` documentation at [phpnomad.com](https://phpnomad.com) covers table schemas, handlers, and how the query building pipeline fits together. Placeholder semantics and connection options for the SafeMySQL driver live in the [SafeMySQL repository](https://github.com/colshrapnel/safemysql).
